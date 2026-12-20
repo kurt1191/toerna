@@ -105,6 +105,10 @@
   .foxcount.done { cursor:pointer; }
   @keyframes fadein { from{opacity:0} to{opacity:1} }
   @keyframes hop { 0%{transform:translateY(14px) scale(.6);opacity:0} 100%{opacity:1} }
+
+  .seal { display:block; margin:22px auto 4px; padding:0; border:0; background:none; width:190px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .seal svg { display:block; width:100%; height:auto; transition:transform .25s; }
+  .seal:active svg { transform:scale(.94) rotate(-4deg); }
 </style>
 </head>
 <body>
@@ -183,6 +187,17 @@
 
   <section id="fertig" class="done">
     <div class="card"><img src="bilder/fertig.png" alt="Fertig! Läuft nicht? Steckdose prüfen. Stecker fest drin? Zu dunkel? In der App heller stellen." width="1100" loading="lazy" style="padding:10px"></div>
+    <button class="seal" id="seal" type="button" aria-label="Prüfsiegel antippen"><svg viewBox="0 0 200 238" role="img" aria-label="Prüfsiegel: Geprüft von Flölö. Hält. Meistens.">
+<path d="M68 160 56 222 82 208 96 230 108 166Z" fill="#c25a1c"/>
+<path d="M132 160 144 222 118 208 104 230 92 166Z" fill="#c25a1c"/>
+<polygon points="100.0,12.0 111.9,20.9 126.0,16.1 134.5,28.3 149.4,28.0 153.7,42.3 168.0,46.6 167.7,61.5 179.9,70.0 175.1,84.1 184.0,96.0 175.1,107.9 179.9,122.0 167.7,130.5 168.0,145.4 153.7,149.7 149.4,164.0 134.5,163.7 126.0,175.9 111.9,171.1 100.0,180.0 88.1,171.1 74.0,175.9 65.5,163.7 50.6,164.0 46.3,149.7 32.0,145.4 32.3,130.5 20.1,122.0 24.9,107.9 16.0,96.0 24.9,84.1 20.1,70.0 32.3,61.5 32.0,46.6 46.3,42.3 50.6,28.0 65.5,28.3 74.0,16.1 88.1,20.9" fill="#e8702a"/>
+<circle cx="100" cy="96" r="63" fill="#fff" stroke="#c25a1c" stroke-width="2"/>
+<circle cx="100" cy="96" r="57" fill="none" stroke="#c25a1c" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="100" y="62" text-anchor="middle" font-size="13" fill="#555" font-family="inherit">Geprüft von</text>
+<text x="100" y="90" text-anchor="middle" font-size="25" font-weight="800" fill="#111" font-family="inherit">FLÖLÖ</text>
+<path d="M82 104 L95 117 L119 94" fill="none" stroke="#e8702a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#111" font-family="inherit">Hält. Meistens.</text>
+</svg></button>
     <div class="note"><b>Läuft nicht?</b>
       <ul class="list">
         <li>Steckdose prüfen</li>
@@ -255,6 +270,7 @@
       else show("Fuchs gefunden! "+count()+" von 5");
     });
   });
+  document.getElementById("seal").addEventListener("click",function(){ show("Geprüft am 20.12.2026. Prüfer: Flölö (hat es angeschaut)."); });
   render();
 })();
 </script>
