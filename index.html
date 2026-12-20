@@ -21,6 +21,8 @@
          padding:10px 14px 8px; padding-top:max(10px, env(safe-area-inset-top)); }
   .top .row { display:flex; align-items:center; justify-content:space-between; }
   .top b { font-size:17px; letter-spacing:.06em; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand img { height:26px; width:auto; mix-blend-mode:normal; }
   .top a.pdf { font-size:13px; font-weight:600; text-decoration:none; border:1.5px solid #fff; border-radius:999px; padding:5px 12px; }
   .nav { display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; }
   .nav::-webkit-scrollbar { display:none; }
@@ -110,12 +112,39 @@
   .seal { display:block; margin:22px auto 4px; padding:0; border:0; background:none; width:190px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .seal svg { display:block; width:100%; height:auto; transition:transform .25s; }
   .seal:active svg { transform:scale(.94) rotate(-4deg); }
+
+  /* Licht an */
+  body { transition:background .6s, color .6s; }
+  .lamp { display:block; margin:22px auto 6px; padding:0; border:0; background:none; width:min(62%, 300px); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:width .5s; }
+  .hero .lamp img.pic { width:100%; margin:0; }
+  .lamp .on { display:none; }
+  .night { --ink:#f2f2f2; --paper:#000; --card:#0b0b0b; --mute:#9c9c9c; --line:#222; }
+  .night .top { background:#000; border-bottom:1px solid #262626; }
+  .night img.nimg { filter:drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 0 12px rgba(255,255,255,.4)); mix-blend-mode:normal; }
+  .night .card { box-shadow:0 0 0 1px #1c1c1c, 0 0 24px rgba(255,255,255,.05); }
+  .night .step .num { background:#f2f2f2; color:#111; }
+  .night .btn.dark { background:#f2f2f2; color:#111; }
+  .night .btn.line { border-color:#f2f2f2; }
+  .night .note, .night .warn { background:#2a2410; }
+  .night .foxcount { box-shadow:0 0 0 1px #555, 0 2px 12px rgba(0,0,0,.6); }
+  .hero .lamp img.on { mix-blend-mode:normal; filter:none; }
+  .night .lamp { width:min(86%, 380px); }
+  .night.haswappen .lamp .off { display:none; }
+  .night.haswappen .lamp .on { display:block; }
+
+  .sw { display:flex; align-items:center; justify-content:center; gap:12px; margin:10px 0 4px; }
+  .swl { font-weight:700; font-size:15px; }
+  .swt { font-size:15px; color:var(--mute); min-width:26px; text-align:left; }
+  .swb { position:relative; width:64px; height:34px; border-radius:999px; border:2px solid var(--ink); background:transparent; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .25s, border-color .25s; }
+  .swb .knob { position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:var(--ink); transition:transform .25s, background .25s; }
+  .night .swb { background:#f2c230; border-color:#f2c230; box-shadow:0 0 14px rgba(242,194,48,.6); }
+  .night .swb .knob { transform:translateX(30px); background:#111; }
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="row"><b>TÖRNA</b><div class="r"><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div></div>
+  <div class="row"><span class="brand"><img src="bilder/logo-hell.png" alt="FLÖLÖ AB" height="26"><b>TÖRNA</b></span><div class="r"><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div></div>
   <nav class="nav" aria-label="Schritte">
     <a href="#packung">Inhalt</a>
     <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
@@ -129,7 +158,8 @@
     <img class="logo" src="bilder/logo.png" alt="FLÖLÖ AB" width="150">
     <h1>TÖRNA</h1>
     <p class="sub">Leuchtwandbild · ca. 200 × 245 mm<br>für Menschen mit düsterem Geschmack</p>
-    <img class="pic" src="bilder/hero.png" alt="Die leuchtende Lightbox TÖRNA" width="700">
+    <button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Licht an oder aus"><img class="pic off" src="bilder/hero.png" alt="Die Lightbox TÖRNA" width="700"><img class="pic on" id="wappen" alt="Die leuchtende Lightbox TÖRNA mit Wappen" width="900"></button>
+    <div class="sw"><span class="swl">Licht</span><button class="swb" id="lightsw" type="button" role="switch" aria-checked="false" aria-label="Licht an oder aus"><span class="knob"></span></button><span class="swt" id="swt">aus</span></div>
     <div class="for">Für Bibi – zu Weihnachten</div>
     <p class="intro">Bitte vor dem Aufbau lesen. Danach nochmal lesen. Dann aufhängen.</p>
   </header>
@@ -276,6 +306,29 @@
     });
   });
   document.getElementById("seal").addEventListener("click",function(){ show("Geprüft am 20.12.2026. Prüfer: Flölö (hat es angeschaut)."); });
+
+  var lamp=document.getElementById("lamp"), wap=document.getElementById("wappen"), meta=document.querySelector('meta[name="theme-color"]');
+  var probe=new Image();
+  probe.onload=function(){ wap.src="bilder/wappen.png"; document.body.classList.add("haswappen"); };
+  probe.src="bilder/wappen.png";
+  var swap=[].slice.call(document.querySelectorAll('img[src^="bilder/"]')).filter(function(i){ return i.id!=="wappen" && !/logo-hell/.test(i.getAttribute("src")); });
+  function nightImgs(on){
+    swap.forEach(function(i){
+      if(!i.dataset.o) i.dataset.o=i.getAttribute("src");
+      i.src= on ? i.dataset.o.replace("bilder/","bilder/n/") : i.dataset.o;
+      i.classList.toggle("nimg",on);
+    });
+  }
+  var sw=document.getElementById("lightsw"), swt=document.getElementById("swt");
+  function toggleLight(){
+    var on=document.body.classList.toggle("night");
+    nightImgs(on);
+    lamp.setAttribute("aria-pressed",on); sw.setAttribute("aria-checked",on); swt.textContent=on?"an":"aus";
+    if(meta) meta.setAttribute("content",on?"#000000":"#111111");
+    try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){}
+  }
+  lamp.addEventListener("click",toggleLight);
+  sw.addEventListener("click",toggleLight);
   render();
 })();
 </script>
