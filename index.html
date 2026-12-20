@@ -67,12 +67,30 @@
   .xmas h2 { font-size:24px; margin:0 0 4px; }
   .xmas p { margin:0; color:var(--mute); font-size:15px; }
   footer { text-align:center; color:var(--mute); font-size:12px; padding:2px 12px 30px; }
+
+  /* Versteckte Füchse */
+  .top .row .r { display:flex; align-items:center; gap:10px; }
+  .foxcount { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:#fff; opacity:.85; }
+  .foxcount svg { width:16px; height:16px; fill:#fff; }
+  .foxcount.pop { animation:pop .5s; }
+  .step, #packung .card, .xmas { position:relative; }
+  .fox { position:absolute; width:44px; height:44px; padding:8px; margin:0; border:0; background:none; cursor:pointer;
+         -webkit-tap-highlight-color:transparent; z-index:2; }
+  .fox svg { width:100%; height:100%; fill:#111; opacity:.3; transition:fill .2s, opacity .2s; }
+  .fox.found svg { fill:#e8702a; opacity:1; animation:pop .5s; }
+  .fox.found { cursor:default; }
+  .foxinline { position:relative; display:inline-block; vertical-align:middle; width:32px; height:32px; margin:-8px 0; }
+  @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.7) rotate(-8deg)} 100%{transform:scale(1)} }
+  .toast { position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translate(-50%,30px);
+           background:#111; color:#fff; padding:12px 18px; border-radius:14px; font-size:15px; text-align:center;
+           max-width:86vw; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:30; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="row"><b>TÖRNA</b><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div>
+  <div class="row"><b>TÖRNA</b><div class="r"><div class="foxcount" id="foxcount" aria-live="polite" title="Versteckte Füchse"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg><span><span id="foxn">0</span>/3</span></div><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div></div>
   <nav class="nav" aria-label="Schritte">
     <a href="#packung">Inhalt</a>
     <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
@@ -93,7 +111,7 @@
 
   <section id="packung">
     <h2>In der Packung</h2>
-    <div class="card"><img src="bilder/packung.png" alt="In der Packung: Lightbox mit eingebautem Licht, Schraube, Dübel, Netzteil mit Stecker, Smart-Controller (WLAN)" width="1100" height="594" style="padding:12px"></div>
+    <div class="card"><button class="fox" data-i="2" style="right:22px;bottom:14px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button><img src="bilder/packung.png" alt="In der Packung: Lightbox mit eingebautem Licht, Schraube, Dübel, Netzteil mit Stecker, Smart-Controller (WLAN)" width="1100" height="594" style="padding:12px"></div>
     <ul class="list"><li>Lightbox (Licht schon drin)</li><li>Schraube und Dübel</li><li>Netzteil mit Stecker</li><li>Smart-Controller (WLAN)</li></ul>
     <h2 style="margin-top:22px">Nicht dabei</h2>
     <p class="hint" style="margin:0 0 8px;color:var(--mute);font-size:15px">Bitte selbst besorgen:</p>
@@ -121,6 +139,7 @@
   </section>
 
   <section id="s5" class="card step">
+    <button class="fox" data-i="1" style="right:12px;bottom:34px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button>
     <div class="head"><div class="num">5</div><div class="txt"><b>Einhängen</b>Großes Loch über den Schraubenkopf, dann nach unten schieben. Erst loslassen, wenn es hängt.</div></div>
     <img src="bilder/schritt-5.png" alt="Das große Loch der Lightbox über den Schraubenkopf setzen und nach unten schieben" width="1100" loading="lazy">
   </section>
@@ -164,6 +183,28 @@
   </section>
 </main>
 
-<footer>100.482.07 · FLÖLÖ AB · Stand: Dezember 2026</footer>
+<div class="toast" id="toast" role="status"></div>
+<footer>100.482.07 · FLÖLÖ AB · Stand: Dezember 2026 <button class="fox foxinline" data-i="3" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button></footer>
+
+<script>
+(function(){
+  var KEY="toerna-fuechse", found={}, btns=[].slice.call(document.querySelectorAll(".fox"));
+  try{ found=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ found={}; }
+  var n=document.getElementById("foxn"), box=document.getElementById("foxcount"), toast=document.getElementById("toast"), t;
+  function count(){ return Object.keys(found).length; }
+  function show(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(t); t=setTimeout(function(){toast.classList.remove("show");},3800); }
+  function render(){ n.textContent=count(); btns.forEach(function(b){ if(found[b.dataset.i]) b.classList.add("found"); }); }
+  btns.forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=b.dataset.i; if(found[i]) return;
+      found[i]=1; try{ localStorage.setItem(KEY,JSON.stringify(found)); }catch(e){}
+      try{ navigator.vibrate&&navigator.vibrate(30); }catch(e){}
+      render(); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
+      show(count()===3 ? "Alle 3 Füchse gefunden! Frohe Weihnachten, Bibi!" : "Fuchs gefunden! "+count()+" von 3");
+    });
+  });
+  render();
+})();
+</script>
 </body>
 </html>
