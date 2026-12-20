@@ -71,13 +71,14 @@
   /* Versteckte Füchse */
   .top .row .r { display:flex; align-items:center; gap:10px; }
   .foxcount { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:#fff; opacity:.85; }
-  .foxcount svg { width:16px; height:16px; fill:#fff; }
+  .foxcount svg { width:20px; height:19px; fill:#fff; }
   .foxcount.pop { animation:pop .5s; }
   .step, #packung .card, .xmas { position:relative; }
   .fox { position:absolute; width:44px; height:44px; padding:8px; margin:0; border:0; background:none; cursor:pointer;
          -webkit-tap-highlight-color:transparent; z-index:2; }
   .fox svg { width:100%; height:100%; fill:#111; opacity:.3; transition:fill .2s, opacity .2s; }
   .fox.found svg { fill:#e8702a; opacity:1; animation:pop .5s; }
+  .fox.found .tip { fill:#fff; }
   .fox.found { cursor:default; }
   .foxinline { position:relative; display:inline-block; vertical-align:middle; width:32px; height:32px; margin:-8px 0; }
   @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.7) rotate(-8deg)} 100%{transform:scale(1)} }
@@ -85,12 +86,31 @@
            background:#111; color:#fff; padding:12px 18px; border-radius:14px; font-size:15px; text-align:center;
            max-width:86vw; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:30; }
   .toast.show { opacity:1; transform:translate(-50%,0); }
+
+  /* Finale */
+  .finale { position:fixed; inset:0; z-index:40; display:none; align-items:center; justify-content:center;
+            background:rgba(0,0,0,.62); padding:18px; }
+  .finale.show { display:flex; animation:fadein .35s; }
+  .finale .box { background:#fff; border-radius:20px; padding:26px 18px 20px; max-width:420px; width:100%; text-align:center;
+                 box-shadow:0 10px 40px rgba(0,0,0,.4); max-height:92vh; overflow:auto; }
+  .finale h3 { margin:0 0 4px; font-size:23px; }
+  .finale p { margin:0; color:var(--mute); font-size:15px; }
+  .finale .scene { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:8px 6px; margin:22px 0 20px; }
+  .finale .scene svg { display:block; height:62px; width:auto; fill:#e8702a; }
+  .finale .scene svg .tip { fill:#fff; }
+  .finale .scene .tree { height:84px; fill:none; }
+  .finale .scene .f { animation:hop .7s both; }
+  .finale .scene .tree { animation:hop .7s .35s both; }
+  .finale .btn { border:0; cursor:pointer; font:inherit; font-weight:700; background:var(--ink); color:#fff; padding:11px 24px; border-radius:999px; }
+  .foxcount.done { cursor:pointer; }
+  @keyframes fadein { from{opacity:0} to{opacity:1} }
+  @keyframes hop { 0%{transform:translateY(14px) scale(.6);opacity:0} 100%{opacity:1} }
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="row"><b>TÖRNA</b><div class="r"><div class="foxcount" id="foxcount" aria-live="polite" title="Versteckte Füchse"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg><span><span id="foxn">0</span>/3</span></div><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div></div>
+  <div class="row"><b>TÖRNA</b><div class="r"><div class="foxcount" id="foxcount" aria-live="polite" title="Versteckte Füchse"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg><span><span id="foxn">0</span>/5</span></div><a class="pdf" href="toerna-anleitung.pdf" download>PDF</a></div></div>
   <nav class="nav" aria-label="Schritte">
     <a href="#packung">Inhalt</a>
     <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a>
@@ -111,7 +131,7 @@
 
   <section id="packung">
     <h2>In der Packung</h2>
-    <div class="card"><button class="fox" data-i="2" style="right:22px;bottom:14px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button><img src="bilder/packung.png" alt="In der Packung: Lightbox mit eingebautem Licht, Schraube, Dübel, Netzteil mit Stecker, Smart-Controller (WLAN)" width="1100" height="594" style="padding:12px"></div>
+    <div class="card"><button class="fox" data-i="2" style="right:22px;bottom:14px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg></button><img src="bilder/packung.png" alt="In der Packung: Lightbox mit eingebautem Licht, Schraube, Dübel, Netzteil mit Stecker, Smart-Controller (WLAN)" width="1100" height="594" style="padding:12px"></div>
     <ul class="list"><li>Lightbox (Licht schon drin)</li><li>Schraube und Dübel</li><li>Netzteil mit Stecker</li><li>Smart-Controller (WLAN)</li></ul>
     <h2 style="margin-top:22px">Nicht dabei</h2>
     <p class="hint" style="margin:0 0 8px;color:var(--mute);font-size:15px">Bitte selbst besorgen:</p>
@@ -139,7 +159,7 @@
   </section>
 
   <section id="s5" class="card step">
-    <button class="fox" data-i="1" style="right:12px;bottom:34px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button>
+    <button class="fox" data-i="1" style="right:12px;bottom:34px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg></button>
     <div class="head"><div class="num">5</div><div class="txt"><b>Einhängen</b>Großes Loch über den Schraubenkopf, dann nach unten schieben. Erst loslassen, wenn es hängt.</div></div>
     <img src="bilder/schritt-5.png" alt="Das große Loch der Lightbox über den Schraubenkopf setzen und nach unten schieben" width="1100" loading="lazy">
   </section>
@@ -150,11 +170,13 @@
   </section>
 
   <section id="s7" class="card step">
+    <button class="fox" data-i="4" style="right:12px;top:168px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg></button>
     <div class="head"><div class="num">7</div><div class="txt"><b>Strom</b>Netzteil an den Controller stecken, dann in die Steckdose. Gleich wird’s hell.</div></div>
     <img src="bilder/schritt-7.png" alt="Das Netzteil wird an den Controller und in die Steckdose gesteckt" width="1100" loading="lazy">
   </section>
 
   <section id="s8" class="card step">
+    <button class="fox" data-i="5" style="right:18px;bottom:10px" aria-label="Versteckter Fuchs"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg></button>
     <div class="head"><div class="num">8</div><div class="txt"><b>App einrichten</b>„Tuya / Smart Life“ öffnen, Gerät hinzufügen (Controller-Taste lange drücken) und das Wappen dimmen.</div></div>
     <img src="bilder/schritt-8.png" alt="Mit dem Handy in der App Tuya Smart Life die Helligkeit der Lightbox einstellen" width="1100" loading="lazy">
   </section>
@@ -183,24 +205,54 @@
   </section>
 </main>
 
+<div class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="fin-h">
+  <div class="box">
+    <h3 id="fin-h">Alle 5 Füchse gefunden!</h3>
+    <p>Frohe Weihnachten, Bibi!</p>
+    <div class="scene" id="scene"></div>
+    <button class="btn" id="finclose" type="button">Schließen</button>
+  </div>
+</div>
+<template id="treetpl"><svg class="tree" viewBox="0 0 30 44" aria-hidden="true"><path d="M15 2 17.2 8l6.3.5-4.8 4.1 1.5 6.2L15 15.4l-5.2 3.4 1.5-6.2-4.8-4.1L12.8 8Z" fill="#f2c230" transform="translate(0 -1) scale(.55 .55) translate(12 0)"/><path fill="#2e8b4a" d="M15 8 24 22H6Z"/><path fill="#2e8b4a" d="M15 15 27 31H3Z"/><path fill="#2e8b4a" d="M15 23 29 39H1Z"/><rect x="12.5" y="38.5" width="5" height="5.5" rx=".6" fill="#7a4b2a"/><circle cx="12" cy="27" r="1.1" fill="#d8402c"/><circle cx="19" cy="33" r="1.1" fill="#f2c230"/><circle cx="10" cy="35" r="1.1" fill="#f2c230"/><circle cx="16" cy="19" r="1" fill="#d8402c"/></svg></template>
 <div class="toast" id="toast" role="status"></div>
-<footer>100.482.07 · FLÖLÖ AB · Stand: Dezember 2026 <button class="fox foxinline" data-i="3" aria-label="Versteckter Fuchs"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="M3 3 17 11h6L37 3l1 17-9 10-6 7h-6l-6-7-9-10ZM10 20l6 2.5-1.5 2.5Zm20 0-6 2.5 1.5 2.5Z"/></svg></button></footer>
+<footer>100.482.07 · FLÖLÖ AB · Stand: Dezember 2026 <button class="fox foxinline" data-i="3" aria-label="Versteckter Fuchs"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 14 9Q20.5 7.4 27 9L36 2 38 15Q37 22 20.5 27Q4 22 3 15ZM8.4 8.2 11.6 11.2 8.6 12.4ZM32.6 8.2 29.4 11.2 32.4 12.4ZM11.8 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM25.2 17.2a2 2.2 0 1 0 4 0a2 2.2 0 1 0-4 0ZM18.8 22.6a1.7 1.3 0 1 0 3.4 0a1.7 1.3 0 1 0-3.4 0Z"/><path fill-rule="evenodd" d="M12.5 43C9 35 12 27.5 20.5 27C29 27.5 32 35 28.5 43ZM18.2 43C18 37.5 19 33.5 20.5 32.2C22 33.5 23 37.5 22.8 43Z"/><path d="M29 43C41 44 46 34 42.2 24.5 40.5 31 36 35 28 36Z"/><path class="tip" d="M42.6 23.2C42 20 40.6 17.6 38.6 16 39.2 19 39.2 21.4 40 23.6Z"/></svg></button></footer>
 
 <script>
 (function(){
   var KEY="toerna-fuechse", found={}, btns=[].slice.call(document.querySelectorAll(".fox"));
   try{ found=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ found={}; }
   var n=document.getElementById("foxn"), box=document.getElementById("foxcount"), toast=document.getElementById("toast"), t;
+  var fin=document.getElementById("finale"), scene=document.getElementById("scene"), built=false;
   function count(){ return Object.keys(found).length; }
   function show(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(t); t=setTimeout(function(){toast.classList.remove("show");},3800); }
-  function render(){ n.textContent=count(); btns.forEach(function(b){ if(found[b.dataset.i]) b.classList.add("found"); }); }
+  function render(){ n.textContent=count(); box.classList.toggle("done",count()===5);
+    btns.forEach(function(b){ if(found[b.dataset.i]) b.classList.add("found"); }); }
+  function build(){
+    if(built) return; built=true;
+    var src=document.querySelector(".fox svg"), tpl=document.getElementById("treetpl");
+    var foxes=[["rotate(-14deg)",0],["scaleX(-1) rotate(8deg)",.08],["rotate(16deg)",.16],["scaleX(-1) rotate(-12deg)",.24],["rotate(-4deg) scale(1.12)",.32]];
+    var order=["T",0,1,"T",2,3,4];
+    order.forEach(function(o){
+      var el;
+      if(o==="T"){ el=tpl.content.firstElementChild.cloneNode(true); }
+      else { el=src.cloneNode(true); el.classList.add("f"); el.style.transform=foxes[o][0]; el.style.animationDelay=foxes[o][1]+"s"; }
+      scene.appendChild(el);
+    });
+  }
+  function openFinale(){ build(); toast.classList.remove("show"); fin.classList.add("show"); document.getElementById("finclose").focus(); }
+  function closeFinale(){ fin.classList.remove("show"); }
+  document.getElementById("finclose").addEventListener("click",closeFinale);
+  fin.addEventListener("click",function(e){ if(e.target===fin) closeFinale(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeFinale(); });
+  box.addEventListener("click",function(){ if(count()===5) openFinale(); });
   btns.forEach(function(b){
     b.addEventListener("click",function(){
       var i=b.dataset.i; if(found[i]) return;
       found[i]=1; try{ localStorage.setItem(KEY,JSON.stringify(found)); }catch(e){}
       try{ navigator.vibrate&&navigator.vibrate(30); }catch(e){}
       render(); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
-      show(count()===3 ? "Alle 3 Füchse gefunden! Frohe Weihnachten, Bibi!" : "Fuchs gefunden! "+count()+" von 3");
+      if(count()===5){ setTimeout(openFinale,650); }
+      else show("Fuchs gefunden! "+count()+" von 5");
     });
   });
   render();
