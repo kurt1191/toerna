@@ -123,7 +123,7 @@
   .lamp .dunkel { display:none; }
   .night { --ink:#f2f2f2; --paper:#000; --card:#0b0b0b; --mute:#9c9c9c; --line:#222; }
   .night .top { background:#000; border-bottom:1px solid #262626; }
-  .night img[src^="bilder/"]:not([src*="logo-hell"]):not([src*="lightbox-"]) { filter:invert(1); mix-blend-mode:screen; }
+  .night img[src^="bilder/"]:not([src*="logo-hell"]):not([src*="lightbox-"]) { filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen; }
   .night .card { box-shadow:0 0 0 1px #1c1c1c, 0 0 24px rgba(255,255,255,.05); }
   .night .step .num { background:#f2f2f2; color:#111; }
   .night .btn.dark { background:#f2f2f2; color:#111; }
